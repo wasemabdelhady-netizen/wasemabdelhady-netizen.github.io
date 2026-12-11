@@ -160,3 +160,22 @@ iframe.video { display:block; }
 .share__actions button { flex:1; height:48px; border-radius:999px; font:700 15px var(--ar); cursor:pointer; border:1.5px solid var(--gold); background:none; color:var(--gold); }
 .share__actions .share__send { background:var(--gold); color:var(--bg); }
 .share__actions button[hidden] { display:none; }
+
+/* Per-song look «paper» (أنا ليه): warm light through blinds, cream Thuluth lettering from the cover */
+.theme-paper { --cream:#f3e6cb; --sun:#d9b77a; }
+body.theme-paper {
+  background:
+    linear-gradient(transparent 35%, var(--bg) 100%) top / 100% 820px no-repeat,
+    repeating-linear-gradient(-28deg, transparent 0 58px, rgba(255,204,140,.04) 70px 96px, transparent 108px 120px) top / 100% 820px no-repeat,
+    radial-gradient(60% 520px at 50% 260px, rgba(176,112,52,.26), transparent 75%) top / 100% 900px no-repeat,
+    var(--bg);
+}
+.theme-paper .release h1 .h1-art { display:block; height:clamp(96px, 26vw, 150px); width:auto; margin:0 auto; }
+.theme-paper .by { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:12px; }
+.theme-paper .by img { height:34px; width:auto; }
+.theme-paper .by::before, .theme-paper .by::after { content:""; width:48px; height:1px; background:linear-gradient(to right, transparent, var(--sun)); }
+.theme-paper .by::after { transform:scaleX(-1); }
+.theme-paper .platform--main { background:var(--cream); border-color:var(--cream); color:#1a120b; }
+.theme-paper .platform--main svg { color:#1a120b; }
+.theme-paper .lyrics .chorus { color:var(--cream); }
+.theme-paper .lyrics .hook { color:var(--sun); font-family:'Amiri',serif; font-weight:700; font-size:1.35em; }

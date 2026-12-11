@@ -295,6 +295,32 @@
   .countdown span { font-size:12px; color:var(--muted); }
   @media (min-width:900px) { .soon__body { grid-template-columns:300px 1fr; gap:48px; align-items:center; } }
 
+  /* Coming soon, «paper» theme (أنا ليه): warm sunlight through blinds, cream Thuluth lettering like the cover */
+  main { overflow-x:clip; }
+  .soon--paper { position:relative; isolation:isolate; --cream:#f3e6cb; --sun:#d9b77a; }
+  .soon--paper::before {
+    content:""; position:absolute; inset:0 -50vw; z-index:-1; pointer-events:none;
+    background:
+      repeating-linear-gradient(-28deg, transparent 0 58px, rgba(255,204,140,.045) 70px 96px, transparent 108px 120px),
+      radial-gradient(60% 70% at 70% 45%, rgba(176,112,52,.30), transparent 70%),
+      linear-gradient(180deg, transparent, #150e08 18%, #150e08 82%, transparent);
+    -webkit-mask-image:radial-gradient(70% 90% at 60% 50%, #000 40%, transparent 100%);
+            mask-image:radial-gradient(70% 90% at 60% 50%, #000 40%, transparent 100%);
+  }
+  .soon--paper .eyebrow { color:var(--sun); }
+  .soon--paper .soon__cover { width:min(360px, 78vw); box-shadow:0 0 0 1px rgba(243,230,203,.22), 0 40px 90px -30px rgba(214,150,80,.55); }
+  .soon--paper .soon__title img { display:block; height:clamp(86px, 22vw, 128px); width:auto; }
+  .soon--paper .soon__title span { margin-top:10px; color:rgba(243,230,203,.6); }
+  .soon__by { display:flex; align-items:center; gap:14px; margin-top:14px; }
+  .soon__by img { height:34px; width:auto; }
+  .soon__by::after { content:""; flex:0 0 70px; height:1px; background:linear-gradient(to left, var(--sun), transparent); }
+  .soon__credits { margin-top:10px; font-size:13px; color:var(--muted); }
+  .soon--paper .soon__date { color:var(--cream); font-weight:600; }
+  .soon--paper .countdown div { background:rgba(243,230,203,.04); border-color:rgba(243,230,203,.18); }
+  .soon--paper .countdown b { color:var(--cream); }
+  .soon--paper .soon__cta { background:var(--cream); color:#1a120b; box-shadow:0 12px 34px rgba(214,150,80,.3); }
+  @media (min-width:900px) { .soon--paper .soon__body { grid-template-columns:360px 1fr; gap:64px; } }
+
   /* Latest release */
   .latest { display:grid; gap:24px; }
   .latest .cover { width:100%; }
@@ -620,6 +646,8 @@
         <div class="soon__cover"><img alt="" width="900" height="900"></div>
         <div>
           <h3 class="soon__title"></h3>
+          <p class="soon__by" hidden></p>
+          <p class="soon__credits" hidden></p>
           <p class="soon__date"></p>
           <div class="countdown" aria-live="off">
             <div><b data-u="d">0</b><span>يوم</span></div>
@@ -627,7 +655,7 @@
             <div><b data-u="m">0</b><span>دقيقة</span></div>
             <div><b data-u="s">0</b><span>ثانية</span></div>
           </div>
-          <a class="btn btn--solid soon__cta" target="_blank" rel="noopener">Pre-save</a>
+          <a class="btn btn--solid soon__cta" target="_blank" rel="noopener">احفظها قبل ما تنزل</a>
         </div>
       </div>
     </section>
@@ -894,16 +922,28 @@
     // ===== Next release =====
     // Set this a week or two before a single drops; leave it null otherwise.
     // { ar: 'اسم الأغنية', en: 'Song Name', date: '2026-12-01T18:00:00+02:00', presave: 'https://distrokid.com/hyperfollow/...', cover: 'covers/next.jpg' }
-    var NEXT_RELEASE = null;
+    var NEXT_RELEASE = {
+      ar: 'أنا ليه', en: 'Ana Leh', date: '2026-12-15T19:00:00+02:00',
+      presave: 'https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----',
+      cover: 'covers/ana-leh.webp', time: '7 مساءً بتوقيت القاهرة',
+      // optional look for this release: Thuluth lettering from the cover (SVG outlines, no web font)
+      theme: 'paper', titleSvg: 'assets/ana-leh/title.svg', nameSvg: 'assets/ana-leh/name.svg',
+      credits: 'كلمات وألحان: بسام محمود · توزيع: وسيم عبد الهادي'
+    };
 
     (function () {
       var r = NEXT_RELEASE, sec = document.getElementById('soon');
       if (!r || !sec) return;
       var end = new Date(r.date).getTime();
       if (!(end > Date.now())) return;
-      sec.querySelector('.soon__title').innerHTML = '';
-      sec.querySelector('.soon__title').append(r.ar, Object.assign(document.createElement('span'), { textContent: r.en || '', lang: 'en', dir: 'ltr' }));
-      sec.querySelector('.soon__date').textContent = new Date(r.date).toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      var ttl = sec.querySelector('.soon__title');
+      ttl.innerHTML = '';
+      ttl.append(r.titleSvg ? Object.assign(document.createElement('img'), { src: r.titleSvg, alt: r.ar }) : r.ar,
+                 Object.assign(document.createElement('span'), { textContent: r.en || '', lang: 'en', dir: 'ltr' }));
+      if (r.theme) sec.classList.add('soon--' + r.theme);
+      if (r.nameSvg) { var by = sec.querySelector('.soon__by'); by.append(Object.assign(document.createElement('img'), { src: r.nameSvg, alt: 'وسيم عبد الهادي' })); by.hidden = false; }
+      if (r.credits) { var cr = sec.querySelector('.soon__credits'); cr.textContent = r.credits; cr.hidden = false; }
+      sec.querySelector('.soon__date').textContent = new Date(r.date).toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (r.time ? ' · ' + r.time : '');
       if (r.cover) { var c = sec.querySelector('.soon__cover'); c.classList.add('has-img'); c.querySelector('img').src = r.cover; c.querySelector('img').alt = 'غلاف ' + r.ar; }
       var cta = sec.querySelector('.soon__cta');
       if (r.presave) cta.href = r.presave; else cta.remove();

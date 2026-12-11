@@ -6,6 +6,24 @@ SPRITE = open(sys.argv[2]).read()
 SITE = 'https://wasemabdelhady.com'
 
 SONGS = [
+  dict(slug='ana-leh', ar='أنا ليه', en='Ana Leh', date='2026-12-15', year='2026',
+       amb='#8a5a2b', acc='#f3e6cb', theme='paper', singer='وسيم عبد الهادي',
+       title_svg='/assets/ana-leh/title.svg', name_svg='/assets/ana-leh/name.svg',
+       # TODO on release day: real Spotify / Apple / Anghami links + YouTube id (HyperFollow until then)
+       spotify='https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----',
+       apple='https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----',
+       anghami='https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----', yt=None,
+       desc='أغنية «أنا ليه» لوسيم عبد الهادي (2026): الكلمات كاملة، الكليب، والكريدتس. كلمات وألحان بسام محمود، توزيع وسيم عبد الهادي.',
+       lyricist='Bassam Mahmoud', composer='Bassam Mahmoud',
+       credits=[('كلمات وألحان','بسام محمود'),('توزيع','وسيم عبد الهادي'),('ميكس وماستر','لاتينو'),('فيديو ومونتاج','وسيم عبد الهادي')],
+       lyrics=[
+         ['أنا ليه كل أما أشوفه أو ألمحه','بنسى الهموم وأجري عليه','أنا ليه قلبي الصغير بفتحه ليه','!بس هو ليه، بس ليه'],
+         ['أنا ليه لمسة إيديه','نظرة عينيه ليه شايفها حنينة','أنا ليه بحس بيه من عينيه','من قبل حتى ما يكون هنا'],
+         ['*باين عليا أنا حبيته','*والحب ده يعمّر بيته','*قرّبني منك، امسك إيديا','*!ده اللي أنا طول عمري استنيته'],
+         ['أنا ليه عايز أبقى دايماً جنبه','مش مهم احنا فين وليه','أنا ليه كل الكلام الحلو دايماً','يا إما ليه أو عليه'],
+         ['أنا ليه واخد عليه وارتحت ليه','كأني عارفه من مية سنة','أنا ليه لو عدى يوم وأنا مش لاقيه','بحس إنه مية سنة'],
+         ['*باين عليا أنا حبيته','*والحب ده يعمّر بيته','*امسك إيديا، قرّبني منك','*!ده اللي أنا طول عمري استنيته'],
+       ], chorus_note=''),
   dict(slug='ba2olak-eh', ar='بقولك ايه', en='Ba2olak Eh', date='2026-10-15', year='2026',
        amb='#2b56a0', acc='#e73540',
        spotify='https://open.spotify.com/album/1ZUtBNTMqPlJMOqx9mjsww',
@@ -68,7 +86,7 @@ def page(s):
       'recordingOf': {'@type': 'MusicComposition', 'name': s['ar'],
                       'lyricist': {'@type': 'Person', 'name': s['lyricist']}, 'composer': comp,
                       'lyrics': {'@type': 'CreativeWork', 'text': lyrics_text, 'inLanguage': 'ar'}},
-      'sameAs': [s['spotify'], s['apple'], s['anghami'], f'https://www.youtube.com/watch?v={s["yt"]}'],
+      'sameAs': [u for u in [s['spotify'], s['apple'], s['anghami'], s['yt'] and f'https://www.youtube.com/watch?v={s["yt"]}'] if u and 'hyperfollow' not in u],
     }
     stanzas = []
     for st in s['lyrics']:
@@ -89,6 +107,15 @@ def page(s):
         f'        <a href="/{o["slug"]}/"><img src="/covers/{o["slug"]}-400.webp" alt="غلاف {e(o["ar"])}" loading="lazy" width="400" height="400">'
         f'<b>{e(o["ar"])}</b><span lang="en" dir="ltr">{e(o["en"])} · {o["year"]}</span></a>' for o in others)
     title = f'{s["ar"]} — وسيم عبد الهادي | {s["en"]} — Wasem Abdelhady'
+    video = (f'''    <section class="block" aria-labelledby="video-h">
+      <h2 id="video-h">الكليب <span lang="en" dir="ltr">VIDEO</span></h2>
+      <button class="video" type="button" data-yt="{s['yt']}" aria-label="شغّل كليب {e(s['ar'])}"><span class="video__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
+    </section>
+''' if s['yt'] else '')
+    # optional per-song look: title (and artist name) drawn from the cover lettering as SVG
+    h1_inner = (f'<img class="h1-art" src="{s["title_svg"]}" alt="{e(s["ar"])}">' if s.get('title_svg') else e(s['ar']))
+    by = (f'<p class="by"><img src="{s["name_svg"]}" alt="وسيم عبد الهادي"></p>' if s.get('name_svg') else '')
+    body_cls = f' class="theme-{s["theme"]}"' if s.get('theme') else ''
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -111,10 +138,10 @@ def page(s):
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Syne:wght@700;800{'&family=Amiri:wght@700' if s.get('theme') == 'paper' else ''}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/song.css">
 </head>
-<body style="--amb:{s['amb']};--acc:{s['acc']}" data-slug="{s['slug']}" data-ar="{e(s['ar'])}" data-en="{e(s['en'])}">
+<body{body_cls} style="--amb:{s['amb']};--acc:{s['acc']}" data-slug="{s['slug']}" data-ar="{e(s['ar'])}" data-en="{e(s['en'])}">
 {SPRITE}
   <header class="wrap top">
     <a href="/"><img src="/icon-192.png" alt="" width="28" height="28">وسيم عبد الهادي <span lang="en" dir="ltr">WASEM</span></a>
@@ -127,22 +154,18 @@ def page(s):
         <button class="play" type="button" data-audio="/audio/{s['slug']}.mp3" aria-label="اسمع مقطع من {e(s['ar'])}"><svg class="play__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle class="play__bar" cx="24" cy="24" r="22"/></svg><svg class="play__icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="play__pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
       </div>
       <div>
-        <h1>{e(s['ar'])} <span lang="en" dir="ltr">{e(s['en'])}</span></h1>
+        <h1>{h1_inner} <span lang="en" dir="ltr">{e(s['en'])}</span></h1>{chr(10) + '        ' + by if by else ''}
         <p class="meta"><span dir="ltr">Single · {s['year']} · WA Records</span></p>
         <nav class="platforms" aria-label="اسمع الأغنية">
           {platform(s['spotify'], 'spotify', 'Spotify', main=True)}
           {platform(s['apple'], 'apple', 'Apple Music')}
           {platform(s['anghami'], 'anghami', 'Anghami')}
-          {platform('https://www.youtube.com/watch?v=' + s['yt'], 'youtube', 'YouTube')}
+          {platform('https://www.youtube.com/watch?v=' + s['yt'], 'youtube', 'YouTube') if s['yt'] else ''}
         </nav>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="video-h">
-      <h2 id="video-h">الكليب <span lang="en" dir="ltr">VIDEO</span></h2>
-      <button class="video" type="button" data-yt="{s['yt']}" aria-label="شغّل كليب {e(s['ar'])}"><span class="video__play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
-    </section>
-
+{video}
     <section class="block" aria-labelledby="lyrics-h">
       <h2 id="lyrics-h">الكلمات <span lang="en" dir="ltr">LYRICS</span></h2>
       <p class="share-hint">دوس على أي سطر وشاركه ستوري <span lang="en" dir="ltr">Tap a line to share it</span></p>
@@ -154,7 +177,7 @@ def page(s):
     <section class="block" aria-labelledby="credits-h">
       <h2 id="credits-h">الكريدتس <span lang="en" dir="ltr">CREDITS</span></h2>
       <dl class="credits">
-        <div><dt>غناء</dt><dd>وسيم</dd></div>
+        <div><dt>غناء</dt><dd>{e(s.get('singer', 'وسيم'))}</dd></div>
 {credits}
         <div><dt>إصدار</dt><dd lang="en" dir="ltr">WA Records</dd></div>
       </dl>

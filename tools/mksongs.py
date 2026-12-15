@@ -10,7 +10,7 @@ SONGS = [
        amb='#8a5a2b', acc='#f3e6cb', theme='paper',
        title_svg='/assets/ana-leh/title.svg', name_svg='/assets/ana-leh/name.svg',
        spotify='https://open.spotify.com/album/1Nllftv7fuMb0uCQpMs014',
-       apple=None,  # Apple Music listing not live yet (Dec 15) — add when it appears
+       apple='https://music.apple.com/eg/album/ana-leh-%D8%A7%D9%86%D8%A7-%D9%84%D9%8A%D9%87-single/6845108122',
        anghami='https://play.anghami.com/song/1318351745', yt='jS9RogqPIkU',
        desc='أغنية «أنا ليه» لوسيم عبد الهادي (2026): الكلمات كاملة، الكليب، والكريدتس. كلمات وألحان بسام محمود، توزيع وسيم عبد الهادي.',
        lyricist='Bassam Mahmoud', composer='Bassam Mahmoud',

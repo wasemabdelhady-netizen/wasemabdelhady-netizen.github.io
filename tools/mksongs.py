@@ -7,15 +7,14 @@ SITE = 'https://wasemabdelhady.com'
 
 SONGS = [
   dict(slug='ana-leh', ar='أنا ليه', en='Ana Leh', date='2026-12-15', year='2026',
-       amb='#8a5a2b', acc='#f3e6cb', theme='paper', singer='وسيم عبد الهادي',
+       amb='#8a5a2b', acc='#f3e6cb', theme='paper',
        title_svg='/assets/ana-leh/title.svg', name_svg='/assets/ana-leh/name.svg',
-       # TODO on release day: real Spotify / Apple / Anghami links + YouTube id (HyperFollow until then)
-       spotify='https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----',
-       apple='https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----',
-       anghami='https://distrokid.com/hyperfollow/wasemabdelhady/ana-leh----', yt=None,
+       spotify='https://open.spotify.com/album/1Nllftv7fuMb0uCQpMs014',
+       apple=None,  # Apple Music listing not live yet (Dec 15) — add when it appears
+       anghami='https://play.anghami.com/song/1318351745', yt='jS9RogqPIkU',
        desc='أغنية «أنا ليه» لوسيم عبد الهادي (2026): الكلمات كاملة، الكليب، والكريدتس. كلمات وألحان بسام محمود، توزيع وسيم عبد الهادي.',
        lyricist='Bassam Mahmoud', composer='Bassam Mahmoud',
-       credits=[('كلمات وألحان','بسام محمود'),('توزيع','وسيم عبد الهادي'),('ميكس وماستر','لاتينو'),('فيديو ومونتاج','وسيم عبد الهادي')],
+       credits=[('كلمات وألحان','بسام محمود'),('توزيع','وسيم'),('ميكس وماستر','لاتينو')],
        lyrics=[
          ['أنا ليه كل أما أشوفه أو ألمحه','بنسى الهموم وأجري عليه','أنا ليه قلبي الصغير بفتحه ليه','!بس هو ليه، بس ليه'],
          ['أنا ليه لمسة إيديه','نظرة عينيه ليه شايفها حنينة','أنا ليه بحس بيه من عينيه','من قبل حتى ما يكون هنا'],
@@ -158,7 +157,7 @@ def page(s):
         <p class="meta"><span dir="ltr">Single · {s['year']} · WA Records</span></p>
         <nav class="platforms" aria-label="اسمع الأغنية">
           {platform(s['spotify'], 'spotify', 'Spotify', main=True)}
-          {platform(s['apple'], 'apple', 'Apple Music')}
+          {platform(s['apple'], 'apple', 'Apple Music') if s['apple'] else ''}
           {platform(s['anghami'], 'anghami', 'Anghami')}
           {platform('https://www.youtube.com/watch?v=' + s['yt'], 'youtube', 'YouTube') if s['yt'] else ''}
         </nav>

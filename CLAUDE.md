@@ -22,6 +22,7 @@ Black `#0a0a0a` + gold `#e0a458` + text `#f5efe6`; fonts Syne (EN), Reem Kufi (A
 | `me/index.html` | Target of the personal QR: counted in analytics, then forwards to `/` (never change the URL `/me`) |
 | `qr/index.html` | Target of the printed QR code: counted in analytics, then forwards to `/new/` (never change the URL `/qr`) |
 | `melody/` | «بنك الألحان»: Wasem's private melody-idea PWA (noindex, not in nav/sitemap, no tracking on purpose). Data stays in IndexedDB on his phone. Accuracy test: `node tools/melody-test.mjs [--hard] [-v]`. Bump `VERSION` in `melody/sw.js` when its files change. |
+| `quiz/` | «إنت أنهي أغنية؟»: `/quiz/` + an invite page per result, **generated** by `tools/mkquiz.py` (questions, results, balance check), then `node tools/quiz-cards.mjs` for story cards and link previews. `quiz.css` / `quiz.js` are hand-edited. Saving uses the shared `assets/story-share.js`. |
 | `covers/` | `<slug>.jpg` (900px), `<slug>.webp`, `<slug>-400.webp` |
 | `audio/` | `<slug>.mp3` — 20s preview, 128k, 0.4s fade in / 0.6s fade out |
 | `assets/` | `song.css`, `song.js`, `share.js` (story images), `press.*`, `write.*` |
@@ -46,7 +47,8 @@ Wasem sends: title AR/EN, release date, Spotify / Apple Music / Anghami links, Y
 5. **`new/index.html`**: point all three places to `/<slug>/`.
 6. **Press kit**: releases list in `tools/press.tpl.html`, «أحدث إصدار» fact, and the bios in `tools/mkpress.py` if relevant; run `python3 tools/mkpress.py . tools/sprite.html`.
 7. **`sitemap.xml`**: add `/<slug>/`.
-8. Screenshot phone + desktop, send to Wasem, wait for «انشر», then PR + merge.
+8. **Quiz**: add the song to `tools/mkquiz.py` (steps at the top of the file), then rebuild the cards.
+9. Screenshot phone + desktop, send to Wasem, wait for «انشر», then PR + merge.
 
 ## Coming-soon mode
 In `index.html`, set `NEXT_RELEASE = { ar, en, date: 'YYYY-MM-DDTHH:MM:SS+02:00', presave: '<DistroKid HyperFollow>', cover: 'covers/<slug>.webp' }`. The section appears with a countdown and hides itself at release time. Set back to `null` when the release is added.

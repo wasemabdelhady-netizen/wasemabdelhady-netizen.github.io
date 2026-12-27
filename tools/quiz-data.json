@@ -1,0 +1,257 @@
+{
+ "songs": {
+  "mesh-le3ba": {
+   "ar": "مش لعبة",
+   "en": "Mesh Le3ba",
+   "acc": "#e78e22",
+   "amb": "#04899a",
+   "links": [
+    [
+     "spotify",
+     "Spotify",
+     "https://open.spotify.com/track/0DWMpXgS6Q3hBbeqWvTqvG"
+    ],
+    [
+     "apple",
+     "Apple Music",
+     "https://music.apple.com/eg/song/%D9%85%D8%B4-%D9%84%D8%B9%D8%A8%D8%A9/6799878765"
+    ],
+    [
+     "anghami",
+     "Anghami",
+     "https://play.anghami.com/song/1294597707"
+    ],
+    [
+     "youtube",
+     "YouTube",
+     "https://www.youtube.com/watch?v=2M8zF7OjcY8"
+    ]
+   ],
+   "bg": "#03262c",
+   "line": "بهزّر في كل حاجة، إلا إن حد يلعب بيا.",
+   "more": "عندي رد جاهز لكل موقف، وخطة بديلة لو الرد ما نفعش. واللي فاكر إنه بيكسبني، بسيبه فاكر."
+  },
+  "ana-leh": {
+   "ar": "أنا ليه",
+   "en": "Ana Leh",
+   "acc": "#f3e6cb",
+   "amb": "#8a5a2b",
+   "links": [
+    [
+     "spotify",
+     "Spotify",
+     "https://open.spotify.com/album/1Nllftv7fuMb0uCQpMs014"
+    ],
+    [
+     "anghami",
+     "Anghami",
+     "https://play.anghami.com/song/1318351745"
+    ],
+    [
+     "youtube",
+     "YouTube",
+     "https://www.youtube.com/watch?v=jS9RogqPIkU"
+    ]
+   ],
+   "bg": "#1a0f06",
+   "line": "بقع الأول، وبسأل ليه بعدين.",
+   "more": "عندي أسباب كتير تخليني أعقل، وبنساها كلها أول ما الباب يخبّط."
+  },
+  "ba2olak-eh": {
+   "ar": "بقولك ايه",
+   "en": "Ba2olak Eh",
+   "acc": "#e73540",
+   "amb": "#2b56a0",
+   "links": [
+    [
+     "spotify",
+     "Spotify",
+     "https://open.spotify.com/album/1ZUtBNTMqPlJMOqx9mjsww"
+    ],
+    [
+     "apple",
+     "Apple Music",
+     "https://music.apple.com/eg/album/%D8%A8%D9%82%D9%88%D9%84%D9%83-%D8%A7%D9%8A%D9%87-ba2olak-eh-single/6820402630"
+    ],
+    [
+     "anghami",
+     "Anghami",
+     "https://play.anghami.com/song/1306308384"
+    ],
+    [
+     "youtube",
+     "YouTube",
+     "https://www.youtube.com/watch?v=SYH-gLZuNs4"
+    ]
+   ],
+   "bg": "#050a1c",
+   "line": "بسكت كتير. ولما بتكلم، بتبقى آخر مرة.",
+   "more": "بستنى أكتر من اللازم، وبعرف الحقيقة من العين قبل الكلام. بس لما بكتفي، بكتفي."
+  },
+  "enta-el-habib": {
+   "ar": "انت الحبيب",
+   "en": "Enta El Habib",
+   "acc": "#e6e6e6",
+   "amb": "#7d848c",
+   "links": [
+    [
+     "spotify",
+     "Spotify",
+     "https://open.spotify.com/track/61N58LukOCpYvQfLchpFJu"
+    ],
+    [
+     "apple",
+     "Apple Music",
+     "https://music.apple.com/eg/song/enta-el-habib-%D8%A7%D9%86%D8%AA-%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8/1781385640"
+    ],
+    [
+     "anghami",
+     "Anghami",
+     "https://play.anghami.com/song/1187145973"
+    ],
+    [
+     "youtube",
+     "YouTube",
+     "https://www.youtube.com/watch?v=XPX0FuAgUc4"
+    ]
+   ],
+   "bg": "#17181a",
+   "line": "قفلت الباب من زمان، والذكريات جوّه معايا.",
+   "more": "بسامح بصعوبة، وبنسى بصعوبة أكتر. و«تسلم إيدك» مني ممكن تكون آخر كلمة."
+  }
+ },
+ "questions": [
+  {
+   "scene": "typing",
+   "q": "خمس دقايق «بيكتب الآن…» وفي الآخر وصلت: «تمام».",
+   "a": [
+    [
+     "ana-leh",
+     "«تمام» منه ليها طعم تاني."
+    ],
+    [
+     "ba2olak-eh",
+     "يبقى تمام. وقفلت الموبايل."
+    ],
+    [
+     "mesh-le3ba",
+     "خمس دقايق في أربع حروف؟ مجهود يتقدّر."
+    ],
+    [
+     "enta-el-habib",
+     "هفتح الشات من الأول، وأشوف اتغيّر من إمتى."
+    ]
+   ]
+  },
+  {
+   "scene": "battery",
+   "q": "الموبايل فاضل فيه اتنين في المية، ومفيش شاحن.",
+   "a": [
+    [
+     "ana-leh",
+     "مكالمة واحدة، ومعروف لمين."
+    ],
+    [
+     "ba2olak-eh",
+     "يقفل. محتاجين نرتاح إحنا الاتنين."
+    ],
+    [
+     "mesh-le3ba",
+     "أحسن عذر جالي من زمان."
+    ],
+    [
+     "enta-el-habib",
+     "أبص على الصور القديمة بسرعة قبل ما يفصل."
+    ]
+   ]
+  },
+  {
+   "scene": "friends",
+   "q": "كل صحابي قالوا لي: بلاش.",
+   "a": [
+    [
+     "ana-leh",
+     "عندهم حق. بس هم ما شافوهوش وهو بيضحك."
+    ],
+    [
+     "ba2olak-eh",
+     "سمعت كلامهم. متأخر شوية، بس سمعته."
+    ],
+    [
+     "mesh-le3ba",
+     "قلت لهم: عندي خطة. وما كانش فيه خطة."
+    ],
+    [
+     "enta-el-habib",
+     "كانوا صح، ومحدش فيهم قال «قلنا لك». وده كان أصعب."
+    ]
+   ]
+  },
+  {
+   "scene": "cafe",
+   "q": "دخلت كافيه، ولقيته قاعد هناك بالصدفة.",
+   "a": [
+    [
+     "ana-leh",
+     "ده بقى أحلى كافيه في البلد."
+    ],
+    [
+     "ba2olak-eh",
+     "سلام عادي، وكمّلت طريقي."
+    ],
+    [
+     "mesh-le3ba",
+     "أغيّر السكة. ولو لزم الأمر، نضارة وشنب."
+    ],
+    [
+     "enta-el-habib",
+     "قهوتي بردت، وما خدتش بالي."
+    ]
+   ]
+  },
+  {
+   "scene": "lock",
+   "q": "رسالة الساعة 2 بالليل، من حد اختفى ست شهور.",
+   "a": [
+    [
+     "ana-leh",
+     "رديت قبل ما الشاشة تطفي."
+    ],
+    [
+     "ba2olak-eh",
+     "قريتها، وكمّلت نوم."
+    ],
+    [
+     "mesh-le3ba",
+     "«مين معايا؟» والرقم متسجل."
+    ],
+    [
+     "enta-el-habib",
+     "ما رديتش. بس ما نمتش."
+    ]
+   ]
+  },
+  {
+   "scene": "changed",
+   "q": "رجع، وقال لي: «أنا اتغيّرت».",
+   "a": [
+    [
+     "ana-leh",
+     "صدّقته من عند «أنا»."
+    ],
+    [
+     "ba2olak-eh",
+     "وأنا كمان."
+    ],
+    [
+     "mesh-le3ba",
+     "مبروك. نجرّبه على حد تاني الأول."
+    ],
+    [
+     "enta-el-habib",
+     "كان نفسي أسمعها من سنة."
+    ]
+   ]
+  }
+ ]
+}

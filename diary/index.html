@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>دفتر الأيام: اكتب سطر لحد وحشك | وسيم عبد الهادي</title>
+<meta name="description" content="اكتب سطر لحد وحشك، يتكتب بالحبر في صفحة من دفتر الأيام وتنزّلها ستوري. من عالم أغنية «امتى ترجعلي» لوسيم عبد الهادي.">
+<link rel="canonical" href="https://wasemabdelhady.com/diary/">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="اكتب سطر لحد وحشك">
+<meta property="og:description" content="يتكتب بالحبر في صفحة من دفتر الأيام، وتنزّلها ستوري.">
+<meta property="og:url" content="https://wasemabdelhady.com/diary/">
+<meta property="og:image" content="https://wasemabdelhady.com/diary/a/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/diary/a/diary-kufi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/diary/a/diary-ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/diary/diary.css">
+</head>
+<body>
+  <main id="write" class="write">
+    <header>
+      <h1 tabindex="-1">اكتب سطر لحد وحشك</h1>
+      <p>هيتكتب بالحبر في صفحة من دفتر الأيام، وتنزّلها ستوري.</p>
+    </header>
+
+    <form id="form" autocomplete="off" novalidate>
+      <div class="sheet">
+        <div class="to"><label for="to">إلى</label><input id="to" type="text" maxlength="24" placeholder="مين؟ (لو حابب)" enterkeyhint="next"></div>
+        <textarea id="line" maxlength="120" rows="3" aria-label="السطر اللي نفسك تقوله" aria-describedby="err left"></textarea>
+        <div class="days">
+          <span class="ask"><label for="num">غايب بقاله</label>
+            <input id="num" type="text" inputmode="numeric" maxlength="5" placeholder="كام؟" enterkeyhint="done">
+            <select id="unit" aria-label="يوم أو شهر أو سنة"><option value="1">يوم</option><option value="30">شهر</option><option value="365">سنة</option></select></span>
+          <span class="day" id="day" lang="en" dir="ltr" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="under"><button type="button" class="plain" id="idea">مش لاقي كلام؟ خد سطر</button><span id="left" aria-live="polite"></span></div>
+      <p id="err" class="err" role="alert"></p>
+      <button class="main" id="go">اكتبها بالحبر</button>
+      <p class="safe">كلامك بيفضل على موبايلك. مش بيتبعت لحد ومش بيتسجّل.</p>
+    </form>
+    <div class="room" aria-hidden="true"><img src="/diary/a/chair.webp" alt="" width="630" height="592" loading="lazy"><p lang="en"><b>DAY 230</b>I still keep<br>your chair.</p></div>
+  </main>
+
+  <main id="result" class="result" hidden>
+    <div class="stage"><canvas id="cv" width="1080" height="1920" role="img"></canvas><img id="still" alt="" hidden></div>
+    <div class="panel">
+      <h2 tabindex="-1" id="done">صفحتك في الدفتر</h2>
+      <button class="main" id="save">نزّلها ستوري</button>
+      <button class="line" id="video" hidden>نزّلها فيديو والحبر بيتكتب</button>
+      <p id="msg" class="msg" role="status"></p>
+      <div class="opts">
+        <fieldset><legend>الصفحة</legend>
+          <label><input type="radio" name="bg" value="dark" checked><span>ضلمة</span></label><label><input type="radio" name="bg" value="paper"><span>ورق</span></label></fieldset>
+        <fieldset><legend>الخط</legend>
+          <label><input type="radio" name="hand" value="" checked><span class="kufi">كوفي</span></label><label><input type="radio" name="hand" value="1"><span class="hand">خط إيد</span></label></fieldset>
+      </div>
+      <div class="row"><button class="plain" id="again">شوفها وهي بتتكتب</button><button class="plain" id="edit">عدّل السطر</button></div>
+      <div class="tip"><p>حط لينك الدفتر ستيكر على الستوري، عشان اللي يشوفها يكتب هو كمان.</p><button class="line" id="copy">انسخ اللينك</button></div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="song"></p>
+    <a class="line" id="cta" target="_blank" rel="noopener"></a>
+    <p class="home"><a href="/">wasemabdelhady.com</a></p>
+  </footer>
+
+  <script src="/diary/song.js"></script>
+  <script src="/assets/story-share.js"></script>
+  <script src="/diary/render.js"></script>
+  <script src="/diary/video.js"></script>
+  <script src="/diary/diary.js"></script>
+  <!-- No track.js here on purpose: ad pixels may read buttons and form fields, and this page promises that words are not sent.
+       Cloudflare Web Analytics (visitor counts, no cookies) is added by diary.js, except when the address carries a visitor's words. -->
+</body>
+</html>

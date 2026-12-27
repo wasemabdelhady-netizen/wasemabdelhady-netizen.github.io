@@ -21,6 +21,8 @@ Black `#0a0a0a` + gold `#e0a458` + text `#f5efe6`; fonts Syne (EN), Reem Kufi (A
 | `card/index.html` + `card/qr.png` | Wasem's personal QR card (saved to his home screen); code opens `/me` |
 | `me/index.html` | Target of the personal QR: counted in analytics, then forwards to `/` (never change the URL `/me`) |
 | `qr/index.html` | Target of the printed QR code: counted in analytics, then forwards to `/new/` (never change the URL `/qr`) |
+| `diary/` | «دفتر الأيام»: a visitor writes a line to someone they miss and gets a 1080×1920 ink page (image or video) of «امتى ترجعلي». Everything runs on the visitor's phone. `song.js` = song title, release state and link (**edit on release day**); `render.js` draws the page; `video.js` makes the mp4; `diary.js` runs the form. `a/` is built by `tools/mkdiary.py`. No `track.js` here on purpose (ad pixels can read fields, and the page promises nothing is sent). `/diary/page/` = finished pages in analytics. Never change the URL `/diary`: it is printed on shared images. |
+| `assets/story-share.js` | Save/share a story image on phones, including inside Instagram/Facebook/TikTok browsers. Used by `diary/` and the quiz. |
 | `melody/` | «بنك الألحان»: Wasem's private melody-idea PWA (noindex, not in nav/sitemap, no tracking on purpose). Data stays in IndexedDB on his phone. Accuracy test: `node tools/melody-test.mjs [--hard] [-v]`. Bump `VERSION` in `melody/sw.js` when its files change. |
 | `covers/` | `<slug>.jpg` (900px), `<slug>.webp`, `<slug>-400.webp` |
 | `audio/` | `<slug>.mp3` — 20s preview, 128k, 0.4s fade in / 0.6s fade out |
